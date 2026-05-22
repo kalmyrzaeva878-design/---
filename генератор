@@ -1,1 +1,78 @@
-.
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+int main() {
+    int mode, length, choice, i;
+    char charset[256];  //строка разрешенных символов
+    char password[256];  //строка для сгенерированного пароля
+    int charset_size;  //количество символов в пароле
+    
+srand((unsigned int)time(NULL));  //инициализация генератора
+
+//выбор режима работы 
+printf("Генератор паролей\n");
+printf("1. Рандомный пароль\n");
+printf("2. Настроить самому\n");
+printf("Выбор: ");
+scanf("%d", &mode);
+    
+//если ответ не 1 и не 2
+if(mode != 1 && mode != 2) {
+    printf("Ошибка. Можно ввести только 1 или 2.\n");
+    printf("Завершение программы.\n");
+return 1;  
+}
+
+//рандомный пароль
+if(mode == 1) {
+    length = 8 + (rand() % 9);  // случайная длина пароля от 8 до 16
+    int set_type = rand() % 4;  //случайный набор символов от 0 до 3
+if(set_type == 0) {
+    strcpy(charset, "0123456789");
+    printf("Набор: цифры\n");
+} else if(set_type == 1) {
+        strcpy(charset, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
+        printf("Набор: буквы\n");
+} else if(set_type == 2) {
+        strcpy(charset, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
+        printf("Набор: буквы+цифры\n");
+} else {
+        strcpy(charset, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%%^&*()");
+        printf("Набор: буквы+цифры+спецсимволы\n");
+}
+        printf("Длина: %d\n", length);
+} else {
+//создать самому
+        printf("1. Только цифры\n");
+        printf("2. Только буквы\n");
+        printf("3. Буквы + цифры\n");
+        printf("4. Буквы + цифры + спецсимволы\n");
+        printf("Выбор (1-4): ");
+        scanf("%d", &choice);
+        
+if(choice == 1) strcpy(charset, "0123456789");
+    else if(choice == 2) strcpy(charset, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    else if(choice == 3) strcpy(charset, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    else strcpy(charset, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%%^&*()");
+        
+printf("Длина пароля: ");
+scanf("%d", &length);
+//проверка вводимой длины  
+if(length < 1) length = 8;
+if(length > 64) length = 64;
+}
+charset_size = strlen(charset);
+    
+//генерация пароля для обоих режимов работы
+for(i = 0; i < length; i++) {
+    int random_index = rand() % charset_size;
+    password[i] = charset[random_index];
+}
+password[length] = '\0';
+//вывод результата, конец программы
+printf("\nВаш пароль: %s\n", password);
+    
+    return 0;
+}
